@@ -1,0 +1,12 @@
+# Only the settings this project changes. `supabase init` fills in the rest.
+
+[functions.alarms-feed]
+# Called by iPhone Shortcuts with a secret token in the URL, not a login.
+verify_jwt = false
+
+[functions.send-reminders]
+# Called by pg_cron with the CRON_SECRET header.
+verify_jwt = false
+
+[functions.notify-event]
+verify_jwt = true
