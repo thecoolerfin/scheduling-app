@@ -15,7 +15,7 @@ npm install
 ## 2. Create the Supabase project
 
 1. In Supabase, create a new project. Pick the region closest to your friends.
-2. Open **SQL Editor**, paste all of `supabase/migrations/20261218000000_init.sql`, and run it.
+2. Open **SQL Editor**. Paste all of `supabase/migrations/20261218000000_init.sql` and run it. Then paste `supabase/migrations/20261218010000_grants.sql` and run it. Without the second file, the app shows "permission denied for table groups".
 3. Open **Authentication > Sign In / Providers > Email**. Turn off **Confirm email**. The free email sender allows only a few emails an hour, and 10 friends will hit that limit.
 4. Open **Project Settings > API**. Copy the **Project URL** and the **anon public** key.
 
