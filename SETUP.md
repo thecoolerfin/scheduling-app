@@ -116,7 +116,7 @@ Every push to `main` rebuilds the site automatically.
 
 ### If Cloudflare made a Worker instead of a Pages project
 
-Cloudflare now steers new Git projects to Workers. That works too, thanks to `wrangler.jsonc` in the repo. The differences:
+Cloudflare now steers new Git projects to Workers. That works too. Cloudflare detects the Expo project by itself. The differences:
 
 - Build command: `npx expo export -p web`. Deploy command: `npx wrangler deploy` (the default).
 - The variables go under the Worker's **Settings**, then **Build**, then **Build variables and secrets**. The other variables section (runtime) is not read by the build.
