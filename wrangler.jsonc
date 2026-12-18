@@ -1,0 +1,10 @@
+// Used only if the site is hosted as a Cloudflare Worker (Workers Builds).
+// Cloudflare Pages ignores this file. "name" must match the Worker's name.
+{
+  "name": "scheduling-app",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

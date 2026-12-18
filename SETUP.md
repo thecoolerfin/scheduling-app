@@ -114,6 +114,15 @@ Click **Save and Deploy**. The build log runs for 2 to 4 minutes. It should end 
 
 Every push to `main` rebuilds the site automatically.
 
+### If Cloudflare made a Worker instead of a Pages project
+
+Cloudflare now steers new Git projects to Workers. That works too, thanks to `wrangler.jsonc` in the repo. The differences:
+
+- Build command: `npx expo export -p web`. Deploy command: `npx wrangler deploy` (the default).
+- The variables go under the Worker's **Settings**, then **Build**, then **Build variables and secrets**. The other variables section (runtime) is not read by the build.
+- The address ends in `.workers.dev`, for example `https://scheduling-app.<your-subdomain>.workers.dev`. Use it for `EXPO_PUBLIC_WEB_URL`.
+- To rebuild after changing a variable, open **Deployments** and redeploy, or push a commit.
+
 ### If it fails
 
 - **The build log says `npx: command not found`, or the Node version is too old:** check that `NODE_VERSION` is `22`.
