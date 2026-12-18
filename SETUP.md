@@ -15,7 +15,7 @@ npm install
 ## 2. Create the Supabase project
 
 1. In Supabase, create a new project. Pick the region closest to your friends.
-2. Open **SQL Editor**, paste all of `supabase/migrations/20261218000000_init.sql`, and run it.
+2. Open **SQL Editor**. Paste all of `supabase/migrations/20261218000000_init.sql` and run it. Then paste `supabase/migrations/20261218010000_grants.sql` and run it. Without the second file, the app shows "permission denied for table groups".
 3. Open **Authentication > Sign In / Providers > Email**. Turn off **Confirm email**. The free email sender allows only a few emails an hour, and 10 friends will hit that limit.
 4. Open **Project Settings > API**. Copy the **Project URL** and the **anon public** key.
 
@@ -35,10 +35,12 @@ Copy `.env.example` to `.env` and fill it in:
 EXPO_PUBLIC_SUPABASE_URL=https://abcd1234.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 EXPO_PUBLIC_VAPID_PUBLIC_KEY=BPx...
-EXPO_PUBLIC_WEB_URL=https://crew-calendar.pages.dev
+EXPO_PUBLIC_WEB_URL=https://scheduling-app.pages.dev
 ```
 
-Leave `EXPO_PUBLIC_WEB_URL` as a guess for now and fix it after step 6.
+`EXPO_PUBLIC_SUPABASE_URL` ends at `.co`. Do not add `/rest/v1/`. `EXPO_PUBLIC_WEB_URL` is the Cloudflare address from step 6, not the Supabase address. It only affects invite links, so a guess is fine until step 6 is done.
+
+After any change to `.env`, stop the app (Ctrl+C) and start it again with `npx expo start --web -c`. The values are read only at start-up.
 
 Try it: `npm run web` opens the app in your browser.
 
@@ -59,14 +61,73 @@ Then turn on reminder pushes: open `supabase/cron.sql`, replace `YOUR-PROJECT-RE
 
 ## 6. Host the web app (for iPhone friends)
 
-Cloudflare Pages is free and works with private GitHub repos.
+Cloudflare Pages hosts the web app for free and rebuilds it each time `main` changes. The app's settings are baked in when it builds, so the variables must be added **before** the first deploy.
 
-1. In Cloudflare, open **Workers & Pages > Create > Pages > Connect to Git**, and pick this repo.
-2. Build command: `npx expo export -p web`. Output directory: `dist`.
-3. Under **Environment variables**, add the four `EXPO_PUBLIC_...` values from your `.env`.
-4. Deploy. Copy the `*.pages.dev` address into `EXPO_PUBLIC_WEB_URL` in both `.env` and Cloudflare, then redeploy.
+### 6a. Create the project
 
-Each push to the main branch redeploys the site.
+1. Sign in at [dash.cloudflare.com](https://dash.cloudflare.com). Create a free account if needed. No domain is needed.
+2. In the left menu, click **Workers & Pages** (under **Compute** in newer layouts).
+3. Click **Create application**.
+4. The page opens on Workers. At the bottom, click **Get started** next to "Looking to deploy Pages?". It may say **Continue to Pages** instead.
+5. Click **Import an existing Git repository**, then **Get started**.
+6. Click **Connect GitHub**. A GitHub page opens:
+   - Choose your account.
+   - Pick **Only select repositories**, select `scheduling-app`, and click **Install & Authorize**.
+7. Back in Cloudflare, select `thecoolerfin/scheduling-app` and click **Begin setup**.
+
+### 6b. Build settings
+
+On **Set up builds and deployments**, fill in:
+
+| Field | Value |
+| --- | --- |
+| Project name | `scheduling-app`. This becomes `scheduling-app.pages.dev`. If the name is taken, pick another one. |
+| Production branch | `main` |
+| Framework preset | `None` |
+| Build command | `npx expo export -p web` |
+| Build output directory | `dist` |
+| Root directory (advanced) | leave empty |
+
+Open **Environment variables (advanced)** and click **+ Add variable** for each row. Type each name exactly as shown:
+
+| Variable name | Value |
+| --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` | `https://YOUR-REF.supabase.co`, ending at `.co` with no `/rest/v1/` |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | the long `eyJ...` anon key |
+| `EXPO_PUBLIC_VAPID_PUBLIC_KEY` | the public VAPID key from step 3 |
+| `EXPO_PUBLIC_WEB_URL` | `https://scheduling-app.pages.dev`, using the project name you chose, with no slash at the end |
+| `NODE_VERSION` | `22` |
+
+Click **Save and Deploy**. The build log runs for 2 to 4 minutes. It should end with "Success: Your site was deployed!". Click **Continue to project**.
+
+### 6c. Find the address and check it
+
+1. The project page shows the address under **Production** or **Domains**, ending in `.pages.dev`.
+2. Open it on your phone. You should see the Scheduling App sign-in screen.
+3. If the address differs from what you typed for `EXPO_PUBLIC_WEB_URL`, fix it with step 6d.
+
+### 6d. Change a variable later
+
+1. Go to **Workers & Pages**, click the project, then **Settings**, then **Variables and Secrets**. Older layouts call it **Environment variables**.
+2. Edit the value under **Production** and click **Save**.
+3. Saving does not rebuild the site. Open the **Deployments** tab, click the **...** menu on the newest deployment, and click **Retry deployment**.
+
+Every push to `main` rebuilds the site automatically.
+
+### If Cloudflare made a Worker instead of a Pages project
+
+Cloudflare now steers new Git projects to Workers. That works too. Cloudflare detects the Expo project by itself. The differences:
+
+- Build command: `npx expo export -p web`. Deploy command: `npx wrangler deploy` (the default).
+- The variables go under the Worker's **Settings**, then **Build**, then **Build variables and secrets**. The other variables section (runtime) is not read by the build.
+- The address ends in `.workers.dev`, for example `https://scheduling-app.<your-subdomain>.workers.dev`. Use it for `EXPO_PUBLIC_WEB_URL`.
+- To rebuild after changing a variable, open **Deployments** and redeploy, or push a commit.
+
+### If it fails
+
+- **The build log says `npx: command not found`, or the Node version is too old:** check that `NODE_VERSION` is `22`.
+- **The site shows "Setup needed":** a Supabase variable is missing or misspelled. Fix it (step 6d) and retry the deployment.
+- **The page is blank:** open it in a desktop browser, press F12, and copy the red error from the Console tab.
 
 ## 7. Build the Android APK
 
@@ -75,7 +136,7 @@ npx eas-cli@latest login
 npx eas-cli@latest init
 npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_URL --value https://abcd1234.supabase.co --visibility plaintext
 npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value eyJ... --visibility plaintext
-npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_WEB_URL --value https://crew-calendar.pages.dev --visibility plaintext
+npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_WEB_URL --value https://scheduling-app.pages.dev --visibility plaintext
 npm run build:apk
 ```
 

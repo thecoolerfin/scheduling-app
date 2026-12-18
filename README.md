@@ -1,4 +1,4 @@
-# Crew Calendar
+# Scheduling App
 
 A free shared calendar for a small group of friends. Everyone can be in several groups (gym, house, course). One merged, colour-coded calendar. Events have an urgency level, and each person chooses which ones ring as alarms.
 

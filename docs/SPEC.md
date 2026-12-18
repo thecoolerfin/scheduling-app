@@ -1,4 +1,4 @@
-# Crew Calendar: spec (version 1)
+# Scheduling App: spec (version 1)
 
 A shared calendar for about 10 friends. Each friend can be in many groups, such as Gym, House and Course. Alarms ring only when a friend asks for them.
 

@@ -1,6 +1,6 @@
 {
-  "name": "Crew Calendar",
-  "short_name": "Crew",
+  "name": "Scheduling App",
+  "short_name": "Schedule",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
