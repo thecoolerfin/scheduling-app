@@ -7,10 +7,10 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: 'Crew Calendar', body: event.data ? event.data.text() : '' };
+    data = { title: 'Scheduling App', body: event.data ? event.data.text() : '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Crew Calendar', {
+    self.registration.showNotification(data.title || 'Scheduling App', {
       body: data.body || '',
       tag: data.tag,
       renotify: Boolean(data.tag),

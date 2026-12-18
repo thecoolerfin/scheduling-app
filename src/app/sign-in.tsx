@@ -32,7 +32,7 @@ export default function SignIn() {
   return (
     <Screen>
       <T bold size={30} style={{ marginTop: 48 }}>
-        Crew Calendar
+        Scheduling App
       </T>
       <T muted>One calendar for all your groups.</T>
       <Card>

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Crew Calendar",
-    "slug": "crew-calendar",
+    "name": "Scheduling App",
+    "slug": "scheduling-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "crewcal",
+    "scheme": "schedulingapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.thecoolerfin.crewcal",
+      "package": "com.thecoolerfin.schedulingapp",
       "permissions": [
         "android.permission.SCHEDULE_EXACT_ALARM",
         "com.android.alarm.permission.SET_ALARM",
@@ -28,8 +28,8 @@
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png",
-      "name": "Crew Calendar",
-      "shortName": "Crew",
+      "name": "Scheduling App",
+      "shortName": "Schedule",
       "themeColor": "#2563EB"
     },
     "plugins": [

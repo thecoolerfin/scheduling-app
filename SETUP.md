@@ -35,7 +35,7 @@ Copy `.env.example` to `.env` and fill it in:
 EXPO_PUBLIC_SUPABASE_URL=https://abcd1234.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 EXPO_PUBLIC_VAPID_PUBLIC_KEY=BPx...
-EXPO_PUBLIC_WEB_URL=https://crew-calendar.pages.dev
+EXPO_PUBLIC_WEB_URL=https://scheduling-app.pages.dev
 ```
 
 `EXPO_PUBLIC_SUPABASE_URL` ends at `.co`. Do not add `/rest/v1/`. `EXPO_PUBLIC_WEB_URL` is the Cloudflare address from step 6, not the Supabase address. It only affects invite links, so a guess is fine until step 6 is done.
@@ -81,7 +81,7 @@ On **Set up builds and deployments**, fill in:
 
 | Field | Value |
 | --- | --- |
-| Project name | `crew-calendar`. This becomes `crew-calendar.pages.dev`. If the name is taken, pick another one. |
+| Project name | `scheduling-app`. This becomes `scheduling-app.pages.dev`. If the name is taken, pick another one. |
 | Production branch | `main` |
 | Framework preset | `None` |
 | Build command | `npx expo export -p web` |
@@ -95,7 +95,7 @@ Open **Environment variables (advanced)** and click **+ Add variable** for each 
 | `EXPO_PUBLIC_SUPABASE_URL` | `https://YOUR-REF.supabase.co`, ending at `.co` with no `/rest/v1/` |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | the long `eyJ...` anon key |
 | `EXPO_PUBLIC_VAPID_PUBLIC_KEY` | the public VAPID key from step 3 |
-| `EXPO_PUBLIC_WEB_URL` | `https://crew-calendar.pages.dev`, using the project name you chose, with no slash at the end |
+| `EXPO_PUBLIC_WEB_URL` | `https://scheduling-app.pages.dev`, using the project name you chose, with no slash at the end |
 | `NODE_VERSION` | `22` |
 
 Click **Save and Deploy**. The build log runs for 2 to 4 minutes. It should end with "Success: Your site was deployed!". Click **Continue to project**.
@@ -103,7 +103,7 @@ Click **Save and Deploy**. The build log runs for 2 to 4 minutes. It should end 
 ### 6c. Find the address and check it
 
 1. The project page shows the address under **Production** or **Domains**, ending in `.pages.dev`.
-2. Open it on your phone. You should see the Crew Calendar sign-in screen.
+2. Open it on your phone. You should see the Scheduling App sign-in screen.
 3. If the address differs from what you typed for `EXPO_PUBLIC_WEB_URL`, fix it with step 6d.
 
 ### 6d. Change a variable later
@@ -127,7 +127,7 @@ npx eas-cli@latest login
 npx eas-cli@latest init
 npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_URL --value https://abcd1234.supabase.co --visibility plaintext
 npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value eyJ... --visibility plaintext
-npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_WEB_URL --value https://crew-calendar.pages.dev --visibility plaintext
+npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_WEB_URL --value https://scheduling-app.pages.dev --visibility plaintext
 npm run build:apk
 ```
 

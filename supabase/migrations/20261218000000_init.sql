@@ -1,4 +1,4 @@
--- Crew Calendar: initial schema.
+-- Scheduling App: initial schema.
 -- Run in the Supabase SQL editor, or with `supabase db push`.
 
 create extension if not exists pgcrypto;

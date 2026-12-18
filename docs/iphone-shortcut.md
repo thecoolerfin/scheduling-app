@@ -45,7 +45,7 @@ In the Shortcuts app, tap **+** and add these actions in order:
    6. **End If**.
 5. **End Repeat**.
 
-Name it "Crew alarms" and run it once by hand. iOS asks for permission to reach the link and to change alarms. Allow both.
+Name it "Schedule alarms" and run it once by hand. iOS asks for permission to reach the link and to change alarms. Allow both.
 
 The `#` code at the end of each label stops the Shortcut making the same alarm twice.
 
@@ -54,14 +54,14 @@ The `#` code at the end of each label stops the Shortcut making the same alarm t
 1. In Shortcuts, open **Automation > + > Time of Day**.
 2. Pick a time, such as 07:00. Set it to repeat daily.
 3. Choose **Run Immediately** (not "Run After Confirmation") and turn off **Notify When Run**.
-4. Pick the "Crew alarms" shortcut.
+4. Pick the "Schedule alarms" shortcut.
 5. Repeat for 12:00, 17:00 and 21:00, or whatever suits.
 
 An urgent event added between runs gets its alarm at the next run. The web push notification still arrives at once.
 
 ## Tidy up old alarms (optional)
 
-Add a second Shortcut: **Find Alarms** where **Label contains** `#`, then **Delete Alarms**. Run it once a week, or add it to the start of "Crew alarms".
+Add a second Shortcut: **Find Alarms** where **Label contains** `#`, then **Delete Alarms**. Run it once a week, or add it to the start of "Schedule alarms".
 
 ## Things to test first
 

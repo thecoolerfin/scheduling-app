@@ -76,7 +76,7 @@ export default function GroupScreen() {
   }
 
   async function share() {
-    const message = `Join "${group.name}" on Crew Calendar: ${link} (code ${group.invite_code})`;
+    const message = `Join "${group.name}" on Scheduling App: ${link} (code ${group.invite_code})`;
     if (Platform.OS === 'web') {
       const nav = navigator as Navigator & { share?: (d: { text: string }) => Promise<void> };
       if (nav.share) return nav.share({ text: message }).catch(() => {});
